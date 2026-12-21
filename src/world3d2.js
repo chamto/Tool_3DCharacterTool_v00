@@ -40,14 +40,15 @@ let W3KA0=-1,W3KA1=-1,W3ATK=null;try{const AP=W3HOST.ANIM_PRESETS,mk=W3HOST.mkKe
   '검투 중단 막기':()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('막음','gM',{hold:300,rate:16,lunge:-.5}),K('버팀','gM',{hold:350,rate:6}),K('자세','mid',{hold:700,rate:5})],
   '검투 하단 막기':()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('막음','gL',{hold:300,rate:16,lunge:-.5}),K('버팀','gL',{hold:350,rate:6}),K('자세','mid',{hold:700,rate:5})],
   '중기사 사선 내려베기':()=>[ready(),K('어깨 위로','diagP',{hold:850,rate:5}),K('어깨 위로(멈칫)','diagP',{hold:220,rate:2}),K('베기','diag',{hold:420,rate:16,lunge:1.2}),K('여운','diagO',{hold:600,rate:5}),rec()]};
- /* 바인딩 → 와인딩(감아 돌리기 360°): 상대 베기를 칼을 세워 맞받아 맞닿은 뒤(맞댐), 상대 쪽을 향한 축 둘레로 칼을 한 바퀴 원뿔처럼 돌린다(칼끝 위 → 옆 → 앞아래 → 반대 옆 → 위, 손은 반대로 작은 원).
-    맞닿은 상대 칼은 연출에서 매 프레임 맞닿은 점을 지나도록 방향이 끌려가(dCouple) 함께 감겨 돈다. 한 바퀴 뒤 감은 쪽이 밀어붙여 우선권을 가져오고 이어서 보통 베기를 한다 */
- {const nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},ax=nz([.85,0,.45]),u=nz([-.45,0,.85]),v=[0,1,0],al=Math.PI/4,bw={lean:2,feet:F(18,-15),crouch:13,elb:.45,nod:-.05};
-  for(let i=0;i<=8;i++){const th=i/8*Math.PI*2,r=[0,1,2].map(k=>u[k]*Math.cos(th)+v[k]*Math.sin(th));Q['wc'+i]={h:[26-r[0]*6,4-r[1]*6,114-r[2]*6],d:nz([0,1,2].map(k=>ax[k]*Math.cos(al)+r[k]*Math.sin(al))),...bw}}
-  Object.assign(Q,{bS:{h:[32,4,116],d:nz([.72,-.1,.68]),lean:10,feet:F(26,-14),crouch:13,elb:.3,nod:0},dS:{h:[42,-4,98],d:nz([.85,-.3,.43]),lean:16,feet:F(28,-14),crouch:14,elb:.05,nod:.1},wpush:{h:[30,2,100],d:nz([.86,0,.5]),lean:-12,feet:F(10,-18),crouch:16,elb:.5,nod:-.25}})}
- L['바인딩 후 감아 돌리기 360°']=()=>[ready(),K('준비','mid',{hold:300,rate:8}),K('맞댐','wc0',{hold:230,rate:18,lunge:.2}),...[1,2,3,4,5,6,7,8].map(i=>K('감기 '+i*45+'°','wc'+i,{hold:70,rate:22})),K('밀어붙임','bS',{hold:450,rate:12,lunge:.6})];
- L['상단 베기(감겨 돎)']=()=>[ready(),K('치켜듦','over',{hold:380,rate:9}),K('베기','hS',{hold:260,rate:18,lunge:.8}),K('맞댐 버팀','hS',{hold:620,rate:6}),K('감겨 밀림','wpush',{hold:380,rate:10,lunge:-.6}),K('자세','mid',{hold:600,rate:5})];
- L['사선 베기(감겨 돎)']=()=>[ready(),K('어깨 위로','diagP',{hold:380,rate:9}),K('베기','dS',{hold:260,rate:18,lunge:.8}),K('맞댐 버팀','dS',{hold:620,rate:6}),K('감겨 밀림','wpush',{hold:380,rate:10,lunge:-.6}),K('자세','mid',{hold:600,rate:5})];
+ /* 바인딩 → 크게 감기 360°(정면 베기 한 바퀴): 상대 베기를 칼을 세워 맞받아 맞닿은 뒤(맞댐), 정면 베기 길로 칼을 한 바퀴 크게 돌린다(앞 → 앞아래 → 아래 → 옆 뒤 → 머리 위).
+    맞닿은 상대 칼은 앞아래로 눌려 끌려가다(dCouple) 걷혀 겨눈 자세가 풀린다(다른 곳을 향함). 한 바퀴 끝 머리 위가 곧 다음 베기의 치켜듦이라 감은 쪽이 바로 베어 들어간다 */
+ Object.assign(Q,{wb0:{h:[26,4,114],d:[.5,0,.87],lean:2,feet:F(18,-15),crouch:13,elb:.45,nod:-.05},wb1:{h:[38,2,104],d:[1,0,.05],lean:10,feet:F(20,-15),crouch:14,elb:.2,nod:.05},wb2:{h:[36,4,84],d:[.55,.1,-.83],lean:14,feet:F(22,-15),crouch:16,elb:.15,nod:.15},
+  wb3:{h:[20,12,70],d:[-.3,.3,-.9],lean:8,feet:F(20,-15),crouch:15,elb:.2,nod:.1},wb4:{h:[4,16,92],d:[-.85,.35,-.4],lean:-2,feet:F(18,-15),crouch:12,elb:.4,nod:0},wb5:{h:[-8,12,124],d:[-.8,.25,.55],lean:-10,feet:F(16,-15),crouch:9,elb:.55,nod:-.1},
+  wb6:{h:[-6,4,142],d:[-.2,0,.98],lean:-10,feet:F(16,-14),crouch:8,elb:.6,nod:-.1},cutH:{h:[44,0,90],d:[.96,0,-.28],lean:18,feet:F(28,-14),crouch:14,elb:.05,nod:.15},
+  flung:{h:[26,18,82],d:[.35,.65,-.67],lean:-6,feet:F(14,-16),crouch:14,elb:.5,nod:-.2},hitR:{h:[14,20,74],d:[.2,.7,-.68],lean:-18,feet:F(8,-18),crouch:16,elb:.6,nod:-.3}});
+ L['바인딩 후 크게 감기 360°']=()=>[ready(),K('준비','mid',{hold:300,rate:8}),K('맞댐','wb0',{hold:250,rate:18,lunge:.2}),...['90°','150°','200°','250°','300°'].map((n,i)=>K('감기 '+n,'wb'+(i+1),{hold:140,rate:20})),K('감기 360°(머리 위)','wb6',{hold:400,rate:18}),K('베기','cutH',{hold:300,rate:18,lunge:1}),K('여운','cutH',{hold:300,rate:6}),K('자세','mid',{hold:700,rate:5})];
+ L['상단 베기(감겨 걷힘)']=()=>[ready(),K('치켜듦','over',{hold:380,rate:9}),K('베기','hS',{hold:260,rate:18,lunge:.8}),K('맞댐 버팀','hS',{hold:220,rate:6}),K('걷어짐','flung',{hold:400,rate:12,lunge:-.4}),K('되찾음','mid',{hold:500,rate:7}),K('자세','mid',{hold:600,rate:5})];
+ L['감긴 뒤 맞음']=()=>[ready(),K('맞음','hitR',{hold:500,rate:14,lunge:-1}),K('자세','mid',{hold:900,rate:4})];
  L['중기사 이어하기(영상 순서)']=()=>{const g=n=>L[n]();return[...g('중기사 하단 전진').slice(0,3),...g('중기사 찌르기').slice(1,5),...g('중기사 쳐올리기').slice(1,4),...g('중기사 허리 당겨 올려베기').slice(1,5),...g('중기사 상단 맞댐').slice(1,4),...g('중기사 사선 내려베기').slice(1,5),...g('중기사 크게 내려베기').slice(1)]};
  W3KA0=AP.length;for(const n in L)AP.push([n,L[n]]);W3KA1=AP.length;W3ATK={Q,L,K}/* 연출 탭이 같은 동작을 쓴다 */}catch(e){console.warn(e)}
 const R3D2=(()=>{
@@ -1046,9 +1047,13 @@ setTimeout(()=>{try{mkUI()}catch(e){console.warn(e)}},0);/* 모델 탭 정리(1�
  /* ⑦ 열 합 겨루기: 옆에서 본 고정 구도로 치고 막기를 열 번 주고받는다(치는 쪽은 내딛고 막는 쪽은 물러섬). [치는 쪽, 공격(h 상단 t 찌르기 l 하단)], 간격(초) */
  const DUEL=[['A','h'],['B','h'],['A','t'],['A','l'],['B','t'],['B','h'],['A','l'],['B','l'],['A','h'],['B','t']],DGAP=[1.35,1.25,1.2,1.1,1.25,1.15,1.1,1.05,1.3],DDUEL=16;
  {DSEG.A.push([DDUEL,'검투 상단 치기',null,0,1]);DSEG.B.push([DDUEL,'검투 상단 막기',null,0,1]);let t=17.1;DUEL.forEach(([w,ty],i)=>{const o=w==='A'?'B':'A';DSEG[w].push([t,{h:'검투 상단 치기',t:'검투 찌르기',l:'검투 하단 베기'}[ty],'침',1,4]);DSEG[o].push([t-.05,{h:'검투 상단 막기',t:'검투 중단 막기',l:'검투 하단 막기'}[ty],'막음',1,5]);DHIT.push([t+.13,.42,i%3===2?1:0,{h:140,t:90,l:42}[ty],w==='A'?18:-18]);t+=DGAP[i]||0});DSEG.A.push([t+.9,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+.9,'중기사 하단 전진',null,0,1])}
- /* ⑧ 열 합 감아 겨루기: ⑦과 같은 옆 구도·같은 흐름(공격 → 받기 → 공격 …)인데 받기가 막기 대신 바인딩(칼 360° 돌려 치기). 치는 쪽은 맞댄 채 버티다 감겨 밀려나고, 감아서 우선권을 가져온 쪽이 이어서 보통 베기(상단·사선)를 한다(번갈아). 간격 1.7초 간격 1.5초 */
+ /* ⑧ 열 합 감아 겨루기: ⑦과 같은 옆 구도. 공격 → 바인딩 → 크게 감기(정면 베기 한 바퀴 360°, 상대 칼을 끌고 가다 걷어 냄) → 감은 쪽이 머리 위에서 바로 공격 → 상대가 바인딩 → … 사슬로 이어지고, 열째 합에서 베기가 맞는다. 합 간격 1.4초 */
  const DW=30.5,DWL=[],DWIN=[];/* DWIN: [시작, 끝, 감기는 쪽(치는 쪽)] 칼 맞물림 구간 */
- {DSEG.A.push([DW,'검투 상단 치기',null,0,1]);DSEG.B.push([DW,'검투 상단 막기',null,0,1]);let t=31.5;for(let i=0;i<10;i++){const w=i%2?'B':'A',o=i%2?'A':'B',sg=w==='A'?1:-1;DSEG[w].push([t,i%3===2?'사선 베기(감겨 돎)':'상단 베기(감겨 돎)','베기',1,6]);DSEG[o].push([t+.02,'바인딩 후 감아 돌리기 360°','맞댐',1,12]);DHIT.push([t+.14,.28,0,140,14*sg]);DWIN.push([t+.14,t+.88,w]);DWL.push([t-.6,(i+1)+'합 · 베기'],[t+.1,(i+1)+'합 · 바인딩'],[t+.26,(i+1)+'합 · 와인딩(함께 감아 돌기 360°)'],[t+.88,(i+1)+'합 · 우선권 → 다음 베기']);t+=1.9}DSEG.A.push([t+.2,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+.2,'중기사 하단 전진',null,0,1])}
+ {DSEG.A.push([DW,'검투 상단 치기',null,0,1]);DSEG.B.push([DW,'검투 상단 막기',null,0,1]);const P=1.4,N=10;let t=31.5;for(let i=0;i<N;i++){const w=i%2?'B':'A',o=i%2?'A':'B',sg=w==='A'?1:-1,last=i===N-1;
+  /* w: 치는 쪽(앞 합에서 감은 쪽이라 첫 합 말고는 머리 위에서 바로 벤다) → 감겨 걷힘. o: 바인딩 → 크게 감기 → (다음 합의 치는 쪽) */
+  DSEG[w].push([t,'상단 베기(감겨 걷힘)','베기',i?2:1,last?5:6]);DSEG[o].push([t+.02,'바인딩 후 크게 감기 360°','맞댐',1,last?11:9]);DWIN.push([t+.1,t+.6,w]);
+  DWL.push([t-.5,(i+1)+'합 · 베기'],[t+.02,(i+1)+'합 · 바인딩'],[t+.25,(i+1)+'합 · 크게 감기(정면 베기 한 바퀴 360°)'],[t+.55,(i+1)+'합 · 상대 칼 걷힘(겨눔 풀림)'],[t+.97,(i+1)+'합 · 우선권 → 바로 베기']);
+  if(last){DSEG[w].push([t+1.48,'감긴 뒤 맞음','맞음',1,3]);DHIT.push([t+1.48,.5,1,104,-52*sg]);DWL.push([t+1.45,'맞힘'])}t+=P}DSEG.A.push([t+2.4,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+2.4,'중기사 하단 전진',null,0,1])}
  const dEase=t=>t*t*(3-2*t),dRnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
  const dLin=(ks,t,j)=>{if(t<=ks[0][0])return ks[0][j];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const a=ks[i-1],b=ks[i];return lerp(a[j],b[j],b[0]-a[0]<.02?1:dEase((t-a[0])/(b[0]-a[0])))}return ks[ks.length-1][j]};
  function dTrack(segs){const L=W3ATK.L,keys=[];for(const[t,n,hk,a,b]of segs){const ks=L[n]().slice(a,b);let st=t;if(hk){let acc=0;for(const k of ks){if(k.name===hk)break;acc+=k.hold/1000}st=t-acc}let tt=st;for(const k of ks){keys.push({t:tt,k});tt+=k.hold/1000}}/* 키 유지 시간은 ms */
@@ -1086,9 +1091,9 @@ setTimeout(()=>{try{mkUI()}catch(e){console.warn(e)}},0);/* 모델 탭 정리(1�
   dPoly(c,J,[[-3000,500,0],[3000,500,0],[3000,Y,0],[-3000,Y,0]],'#24262a','#3a4a40')}
  /* 칼 맞물림: 감는 쪽(받은 쪽) 칼 위 손에서 Lc만큼 떨어진 점을 맞닿은 점으로 보고, 감기는 쪽 칼이 그 점을 지나도록 칼 방향(과 손 조금)을 바꾼다. 모델 좌표 ↔ 월드: A는 (xA+x, y, z), B는 마주 보므로 (xB−x, −y, z). 손 위치는 몸틀과 같은 식(기울기·웅크림·다리 길이) */
  const dHd=(m,p)=>{const lg=48-48*((m.body||{}).leg??1),L_=p.lean||0,dr=p.crouch??0;return[p.h[0]+L_*(p.h[2]-48)/60,p.h[1],p.h[2]-dr-lg]},dHinv=(m,p,hd)=>{const lg=48-48*((m.body||{}).leg??1),L_=p.lean||0,h2=hd[2]+(p.crouch??0)+lg;return[hd[0]-L_*(h2-48)/60,hd[1],h2]};
- function dCouple(T,pa,pb,xA,xB){for(const[t0,t1,w]of DWIN){if(T<t0||T>t1)continue;const wg=Math.min(1,(T-t0)/.08,(t1-T)/.1),{A,B}=VID,dA=w==='A',Pw=dA?pa:pb,Po=dA?pb:pa,Mw=dA?A:B,Mo=dA?B:A,xw=dA?xA:xB,xo=dA?xB:xA,sw=dA?1:-1,so=-sw,
-   W=(l,x0,sg)=>[x0+sg*l[0],sg*l[1],l[2]],Lo=(q,x0,sg)=>[(q[0]-x0)*sg,q[1]*sg,q[2]],Ho=dHd(Mo,Po),Do=norm(Po.d),C=W(vadd(Ho,vmul(Do,58)),xo,so),Cw=Lo(C,xw,sw),Hw=dHd(Mw,Pw),C0=Lo(W(vadd(dHd(Mo,P0(W3ATK.Q.wc0)),vmul(norm(W3ATK.Q.wc0.d),58)),xo,so),xw,sw),
-   Hn=vadd(Hw,vmul(vsub(Cw,C0),.3*wg)),dn=norm(vlerp(norm(Pw.d),norm(vsub(Cw,Hn)),wg)),np={...Pw,h:dHinv(Mw,Pw,Hn),d:dn};return{pa:dA?np:pa,pb:dA?pb:np,C}}return null}
+ function dCouple(T,pa,pb,xA,xB){for(const[t0,t1,w]of DWIN){if(T<t0||T>t1)continue;const wg=Math.min(1,(T-t0)/.08,(t1-T)/.14),{A,B}=VID,dA=w==='A',Pw=dA?pa:pb,Po=dA?pb:pa,Mw=dA?A:B,Mo=dA?B:A,xw=dA?xA:xB,xo=dA?xB:xA,sw=dA?1:-1,so=-sw,
+   W=(l,x0,sg)=>[x0+sg*l[0],sg*l[1],l[2]],Lo=(q,x0,sg)=>[(q[0]-x0)*sg,q[1]*sg,q[2]],Ho=dHd(Mo,Po),Do=norm(Po.d),C=W(vadd(Ho,vmul(Do,58)),xo,so),Cw=Lo(C,xw,sw),Hw=dHd(Mw,Pw),C0=Lo(W(vadd(dHd(Mo,P0(W3ATK.Q.wb0)),vmul(norm(W3ATK.Q.wb0.d),58)),xo,so),xw,sw),
+   Hn=vadd(Hw,vmul(vsub(Cw,C0),.35*wg)),dn=norm(vlerp(norm(Pw.d),norm(vsub(Cw,Hn)),wg)),np={...Pw,h:dHinv(Mw,Pw,Hn),d:dn};return{pa:dA?np:pa,pb:dA?pb:np,C}}return null}
  function dEmbers(c,W,H,T,n,k){c.save();for(let i=0;i<n;i++){const sp=.3+dRnd(i)*.7,x=(dRnd(i+11)*W+Math.sin(T*sp+i)*20)%W,y=H-((T*H*.08*sp+dRnd(i+23)*H)%H);c.globalAlpha=(.4+.6*dRnd(i+5))*k;c.fillStyle=i%3?'#ffb04a':'#ff7a2a';c.fillRect(x,y,2,2)}c.restore()}
  function dBurst(c,x,y,u,R,red){if(u<0||u>1.2)return;c.save();c.globalCompositeOperation='lighter';const a=Math.max(0,1-u/1.2),r=R*(.3+u*1.4),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,230,${a})`);g.addColorStop(.25,red?`rgba(255,90,40,${a*.9})`:`rgba(255,200,90,${a*.9})`);g.addColorStop(1,'rgba(255,60,20,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
   c.lineCap='round';for(let i=0;i<26;i++){const an=dRnd(i)*6.283,v=R*(1+dRnd(i+40)*1.6),d0=v*u*.6,d1=v*u,gy=u*u*R*.6;c.strokeStyle=i%2?`rgba(255,220,120,${a})`:`rgba(255,140,50,${a})`;c.lineWidth=1.5+dRnd(i+3)*1.5;c.beginPath();c.moveTo(x+Math.cos(an)*d0,y+Math.sin(an)*d0+gy*.5);c.lineTo(x+Math.cos(an)*d1,y+Math.sin(an)*d1+gy);c.stroke()}c.restore()}
