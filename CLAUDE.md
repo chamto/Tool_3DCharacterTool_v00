@@ -8,10 +8,10 @@
 ## 배포 규칙 (소스와 아티팩트는 항상 같이 간다)
 `src/`를 수정했으면 **같은 작업 안에서 종속된 아티팩트까지 적용한다.** 사용자가 따로 말하지 않아도 한다.
 1. `node --check src/world3d2.js` (`src/paint3d.js`를 고쳤으면 그것도)
-2. `python3 tools/build.py` → `dist/model-workshop.html`, `dist/x.js` 생성
+2. `python3 tools/build.py` → `dist/model-workshop.html`(실행 파일, 브라우저로 열면 바로 실행·저장소에 커밋), `dist/x.js`(문법 점검용) 생성
 3. `node --check dist/x.js`
 4. 화면 확인(Playwright, chrome `--use-gl=swiftshader`). 해당 변경이 눈에 보이는 경우에만 한다.
-5. 커밋하고 개발 브랜치 `dev`에 푸시한다(예전 이름 `ccr-8388a910-jm0efw`는 `dev`로 바뀌었다).
+5. 빌드한 실행 파일 `dist/model-workshop.html`도 함께 커밋하고(`dist/x.js`는 점검용이라 커밋하지 않음) 개발 브랜치 `dev`에 푸시한다(예전 이름 `ccr-8388a910-jm0efw`는 `dev`로 바뀌었다).
 6. **아티팩트 배포(세션마다 자기 링크)**: 세션마다 새 아티팩트를 하나 만들고, 그 세션에서는 그 링크에만 배포한다. **다른 세션의 아티팩트는 수정하지 않는다.**
    - **내 링크 찾기**: `get_session`(session_id 생략)의 `id`(`session_…`)로 `docs/캐릭터툴_작업진행.md`의 "배포 링크(세션별)" 표를 찾는다. 내 세션 ID 줄이 있으면 그 링크가 내 것이다. **없으면 새 세션이므로 새 아티팩트를 만든다.** 표의 다른 링크는 제목이 비슷하거나 가장 최근 것이어도 쓰지 않는다. 세션 제목은 세션끼리 같을 수 있어 기준으로 삼지 않는다.
    - 첫 배포: `dist/model-workshop.html`을 스크래치패드 사본 `<스크래치패드>/deploy/model-workshop.html`로 복사하고, 사본의 `<title>`을 `캐릭터툴_<세션 ID 끝 6자>`로 바꿔 `url` 없이 새 아티팩트로 올린다(소스의 제목은 그대로). 받은 링크를 표에 세션 ID·제목·날짜와 함께 한 줄 추가하고 커밋한다.

@@ -15,9 +15,11 @@
 
 ## 빌드
 ```
-python3 tools/build.py        # dist/model-workshop.html, dist/x.js 생성
+python3 tools/build.py        # dist/model-workshop.html(실행 파일), dist/x.js(점검용) 생성
 node --check src/world3d2.js && node --check dist/x.js
 ```
+실행 파일 `dist/model-workshop.html`은 저장소에 함께 커밋한다. 브라우저로 열면 바로 실행된다(서버·설치 불필요).
+
 조각은 위 순서대로 이어 붙인다. v166 배포본에서 나눴으며, 다시 빌드하면 배포본과 바이트 단위로 같다.
 
 작업 기록은 `docs/`에 있다.
