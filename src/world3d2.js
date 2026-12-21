@@ -40,11 +40,14 @@ let W3KA0=-1,W3KA1=-1,W3ATK=null;try{const AP=W3HOST.ANIM_PRESETS,mk=W3HOST.mkKe
   '검투 중단 막기':()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('막음','gM',{hold:300,rate:16,lunge:-.5}),K('버팀','gM',{hold:350,rate:6}),K('자세','mid',{hold:700,rate:5})],
   '검투 하단 막기':()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('막음','gL',{hold:300,rate:16,lunge:-.5}),K('버팀','gL',{hold:350,rate:6}),K('자세','mid',{hold:700,rate:5})],
   '중기사 사선 내려베기':()=>[ready(),K('어깨 위로','diagP',{hold:850,rate:5}),K('어깨 위로(멈칫)','diagP',{hold:220,rate:2}),K('베기','diag',{hold:420,rate:16,lunge:1.2}),K('여운','diagO',{hold:600,rate:5}),rec()]};
- /* 바인딩 → 와인딩(칼 감기) → 베기: 상대 베기를 칼로 맞받아 맞닿은 채(바인딩), 손목을 돌려(wr, 칼날·코등이·팔꿈치가 칼 축을 중심으로 돈다) 손잡이를 들어 올리며 칼을 감아(와인딩) 상대 칼 위로 넘긴 뒤, 그 자리에서 칼을 돌려 들어 베어 들어간다 */
- {const nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};Object.assign(Q,{wd0:{h:[18,4,116],d:nz([.55,-.15,.82]),lean:-5,feet:F(14,-16),crouch:13,elb:.45,nod:-.1,wr:0},wd1:{h:[22,10,124],d:nz([.7,-.3,.65]),lean:0,feet:F(16,-15),crouch:12,elb:.6,nod:-.05,hyaw:.1,wr:.8},wd2:{h:[28,14,132],d:nz([.85,-.35,.38]),lean:5,feet:F(20,-14),crouch:12,elb:.75,nod:0,hyaw:.15,wr:1.6},wd3:{h:[32,14,136],d:nz([.92,-.2,-.1]),lean:10,feet:F(22,-14),crouch:12,elb:.8,nod:.05,hyaw:.15,wr:2.2},
-  cutP:{h:[16,6,140],d:nz([-.1,-.05,.99]),lean:-4,feet:F(18,-14),crouch:9,elb:.55,nod:-.1,wr:0},wpush:{h:[30,2,100],d:nz([.86,0,.5]),lean:-12,feet:F(10,-18),crouch:16,elb:.5,nod:-.25}})}
- L['바인딩 후 와인딩']=()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('맞댐','wd0',{hold:280,rate:16,lunge:-.2}),K('손목 돌림 1','wd1',{hold:150,rate:12}),K('손목 돌림 2','wd2',{hold:150,rate:12,lunge:.3}),K('감아 듦','wd3',{hold:500,rate:10,lunge:.4})];
- L['감은 뒤 베기']=()=>[K('감아 듦','wd3',{hold:300,rate:8}),K('칼 돌려 듦','cutP',{hold:250,rate:13}),K('베기','hS',{hold:260,rate:18,lunge:.9}),K('맞댐 버팀','hS',{hold:240,rate:8}),K('감겨 밀림','wpush',{hold:420,rate:10,lunge:-.8}),K('자세','mid',{hold:600,rate:5})];
+ /* 바인딩 → 와인딩(칼 감기 360°): 상대 베기를 칼로 맞받아 맞닿은 채(바인딩), 맞닿은 자리를 축으로 손목을 한 바퀴(wr 0→2π) 돌려 칼을 상대 칼 둘레로 감고 원래 맞댐 자세로 돌아온다. 손잡이는 옆→위→반대 옆으로 작은 원을 그린다.
+    와인딩 자체는 기술이 아니라 다음 공격 우선권을 가져오는 동작: 감은 쪽이 이어서 보통 베기를 하고, 감긴 쪽은 밀려나 그 베기를 받는다 */
+ {const nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},PI=Math.PI,bw={lean:-5,feet:F(14,-16),crouch:13,elb:.45,nod:-.1};Object.assign(Q,{wd0:{h:[18,4,116],d:nz([.55,-.15,.82]),...bw,wr:0},
+  wq1:{h:[22,13,122],d:nz([.6,-.45,.66]),...bw,elb:.6,wr:PI/2},wq2:{h:[26,5,130],d:nz([.82,-.18,.55]),...bw,lean:0,elb:.7,wr:PI},wq3:{h:[22,-6,122],d:nz([.62,.3,.72]),...bw,elb:.6,wr:PI*1.5},wq4:{h:[18,4,116],d:nz([.55,-.15,.82]),...bw,wr:PI*2},
+  dS:{h:[42,-4,98],d:nz([.85,-.3,.43]),lean:16,feet:F(28,-14),crouch:14,elb:.05,nod:.1},wpush:{h:[30,2,100],d:nz([.86,0,.5]),lean:-12,feet:F(10,-18),crouch:16,elb:.5,nod:-.25}})}
+ L['바인딩 후 와인딩 360°']=()=>[ready(),K('준비','mid',{hold:250,rate:8}),K('맞댐','wd0',{hold:300,rate:16,lunge:-.2}),K('감기 ¼','wq1',{hold:110,rate:16}),K('감기 ½','wq2',{hold:110,rate:16,lunge:.2}),K('감기 ¾','wq3',{hold:110,rate:16}),K('한 바퀴(맞댐)','wq4',{hold:400,rate:12})];
+ L['상단 베기(감김 받음)']=()=>[ready(),K('치켜듦','over',{hold:380,rate:9}),K('베기','hS',{hold:260,rate:18,lunge:.8}),K('맞댐 버팀','hS',{hold:500,rate:6}),K('감겨 밀림','wpush',{hold:380,rate:10,lunge:-.5}),K('자세','mid',{hold:600,rate:5})];
+ L['사선 베기(감김 받음)']=()=>[ready(),K('어깨 위로','diagP',{hold:380,rate:9}),K('베기','dS',{hold:260,rate:18,lunge:.8}),K('맞댐 버팀','dS',{hold:500,rate:6}),K('감겨 밀림','wpush',{hold:380,rate:10,lunge:-.5}),K('자세','mid',{hold:600,rate:5})];
  L['중기사 이어하기(영상 순서)']=()=>{const g=n=>L[n]();return[...g('중기사 하단 전진').slice(0,3),...g('중기사 찌르기').slice(1,5),...g('중기사 쳐올리기').slice(1,4),...g('중기사 허리 당겨 올려베기').slice(1,5),...g('중기사 상단 맞댐').slice(1,4),...g('중기사 사선 내려베기').slice(1,5),...g('중기사 크게 내려베기').slice(1)]};
  W3KA0=AP.length;for(const n in L)AP.push([n,L[n]]);W3KA1=AP.length;W3ATK={Q,L,K}/* 연출 탭이 같은 동작을 쓴다 */}catch(e){console.warn(e)}
 const R3D2=(()=>{
@@ -56,7 +59,7 @@ const R3D2=(()=>{
  const KDEF={feet:[[16,-8],[-16,9]],crouch:0,elb:0,nod:0,hyaw:0,hroll:0,wr:0,off:[14,-9,72]},POSE_STAND={h:[1,27,42],d:[0,.25,-1],lean:0,feet:[[1,-15],[1,15]],crouch:0,elb:0,nod:0,hyaw:0,hroll:0,off:[1,-27,42]};/* 기본 자세값·곧게 선 자세(편집기 자세 목록 첫 번째와 같음) */
  const bladeLen=m=>m.style==='mech'?(m.weapon==='sword'?118:30):m.style==='knight'?108:m.style==='fig'?m.blade:m.style==='robot'?118:{katana:96,dual:80,flail:74}[m.weapon];
  const P0=p=>{const o={h:[...p.h],d:[...p.d],lean:p.lean};if(p.feet)o.feet=p.feet.map(f=>[...f]);if(p.off)o.off=[...p.off];for(const n of['crouch','elb','nod','hyaw','hroll','wr'])if(p[n]!=null)o[n]=p[n];return o};
- const kf=(p,n)=>p[n]??KDEF[n],mixP=(a,b,k)=>({h:a.h.map((v,i)=>lerp(v,b.h[i],k)),d:a.d.map((v,i)=>lerp(v,b.d[i],k)),lean:lerp(a.lean,b.lean,k)}),mixK=(a,b,k)=>{const o=mixP(a,b,k),fa=a.feet||KDEF.feet,fb=b.feet||KDEF.feet;o.feet=fa.map((f,i)=>[lerp(f[0],fb[i][0],k),lerp(f[1],fb[i][1],k)]);const oa=a.off||KDEF.off,ob=b.off||KDEF.off;o.off=oa.map((v,i)=>lerp(v,ob[i],k));for(const n of['crouch','elb','nod','hyaw','hroll','wr'])o[n]=lerp(kf(a,n),kf(b,n),k);return o};
+ const kf=(p,n)=>p[n]??KDEF[n],mixP=(a,b,k)=>({h:a.h.map((v,i)=>lerp(v,b.h[i],k)),d:a.d.map((v,i)=>lerp(v,b.d[i],k)),lean:lerp(a.lean,b.lean,k)}),mixK=(a,b,k)=>{const o=mixP(a,b,k),fa=a.feet||KDEF.feet,fb=b.feet||KDEF.feet;o.feet=fa.map((f,i)=>[lerp(f[0],fb[i][0],k),lerp(f[1],fb[i][1],k)]);const oa=a.off||KDEF.off,ob=b.off||KDEF.off;o.off=oa.map((v,i)=>lerp(v,ob[i],k));for(const n of['crouch','elb','nod','hyaw','hroll'])o[n]=lerp(kf(a,n),kf(b,n),k);{const a0=kf(a,'wr');let df=kf(b,'wr')-a0;df-=Math.round(df/6.2832)*6.2832;o.wr=a0+df*k}/* 손목 회전은 가까운 쪽으로 돈다(한 바퀴 2π = 0) */return o};
 let gl=null,cvs=null,prog=null,vb=null,ok=false;
  // 스키닝: 겉면은 기본자세에서 한 번만 만들고, 꼭짓점마다 따라갈 뼈(ba, bb)와 섞는 비율(w)을 적어 둔다. 매 프레임 뼈 행렬만 뼈 텍스처(BT)로 올려 GPU가 꼭짓점을 옮긴다.
  // 한 줄(row) = 캐릭터 한 명(인스턴스), 뼈 하나 = 텍셀 3개(3×4 행렬의 세 행). 자락(치마·망토)은 두 뼈 사이를 섞어(pb = 두 번째 뼈 기준 위치) 2D와 같은 보간을 그대로 재현한다.
@@ -1031,7 +1034,7 @@ setTimeout(()=>{try{mkUI()}catch(e){console.warn(e)}},0);/* 모델 탭 정리(1�
     1/60초 간격으로 미리 계산해 둔다(무겁고 느린 느낌 그대로). 두 모델은 월드 x축 위에서 마주 본다(왼쪽 A는 +x, 오른쪽 B는 −x 방향, 거리 DD).
     화면: 매 프레임 평면 배경(하늘 판 → 구름 판 → 뒤 바위벽 판 → 바닥 판·바위, 먼 장면은 언덕 판과 땅에 꽂힌 큰 칼; 바닥·벽·칼은 모델과 같은 투영 J로 그려 카메라와 함께 움직임) → 먼 모델부터 R3D2 그리기 후 gl3d2를 덮개에 옮김 → 효과(불꽃·섬광·흔들림·어두워짐).
     카메라: 장면마다 [시각, 배율, 초점 높이, 화면 위치, yaw, sq] 키를 보간한다(당기기 = 배율을 키움). 무대 render는 영상 중 쉰다(VID). */
- let VID=null,DIR=false;const DFPS=60,DLEN=47.5;
+ let VID=null,DIR=false;const DFPS=60,DLEN=49.5;
  const DSHOT=[[0,'① 올려다보기'],[2.2,'② 다가섬'],[5.2,'③ 찌르기 맞부딪침'],[7.4,'④ 쳐올리기'],[9.6,'⑤ 큰 일격'],[12.4,'⑥ 먼 언덕'],[16,'⑦ 열 합 겨루기'],[30.5,'⑧ 열 합 감아 겨루기']];
  /* 동작 시간표: [시작 기준 시각, 동작 이름, 타격 키 이름(그 키가 이 시각에 시작) 또는 null(동작이 이 시각에 시작), 처음 키 번호, 끝 키 번호] */
  const DSEG={A:[[-.4,'중기사 칼 세워 들기',null,0,3],[2.2,'중기사 하단 전진',null,0,3],[6,'중기사 찌르기','찌름',1,5],[8.2,'중기사 쳐올리기','쳐올림',1,5],[11,'중기사 허리 당겨 올려베기','올려베기',1,6],[13.3,'중기사 상단 맞댐','맞댐',1,4],[14.9,'중기사 사선 내려베기','베기',1,6]],
@@ -1043,9 +1046,9 @@ setTimeout(()=>{try{mkUI()}catch(e){console.warn(e)}},0);/* 모델 탭 정리(1�
  /* ⑦ 열 합 겨루기: 옆에서 본 고정 구도로 치고 막기를 열 번 주고받는다(치는 쪽은 내딛고 막는 쪽은 물러섬). [치는 쪽, 공격(h 상단 t 찌르기 l 하단)], 간격(초) */
  const DUEL=[['A','h'],['B','h'],['A','t'],['A','l'],['B','t'],['B','h'],['A','l'],['B','l'],['A','h'],['B','t']],DGAP=[1.35,1.25,1.2,1.1,1.25,1.15,1.1,1.05,1.3],DDUEL=16;
  {DSEG.A.push([DDUEL,'검투 상단 치기',null,0,1]);DSEG.B.push([DDUEL,'검투 상단 막기',null,0,1]);let t=17.1;DUEL.forEach(([w,ty],i)=>{const o=w==='A'?'B':'A';DSEG[w].push([t,{h:'검투 상단 치기',t:'검투 찌르기',l:'검투 하단 베기'}[ty],'침',1,4]);DSEG[o].push([t-.05,{h:'검투 상단 막기',t:'검투 중단 막기',l:'검투 하단 막기'}[ty],'막음',1,5]);DHIT.push([t+.13,.42,i%3===2?1:0,{h:140,t:90,l:42}[ty],w==='A'?18:-18]);t+=DGAP[i]||0});DSEG.A.push([t+.9,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+.9,'중기사 하단 전진',null,0,1])}
- /* ⑧ 열 합 감아 겨루기: ⑦과 같은 옆 구도·같은 흐름(공격 → 받기 → 공격 …)인데 받기가 막기 대신 바인딩 → 와인딩(손목 돌림). 치는 쪽은 맞댄 채 버티다 감겨 밀려나고, 감은 쪽이 그 자리에서 칼을 돌려 들어 다음 베기를 한다(번갈아). 간격 1.5초 */
+ /* ⑧ 열 합 감아 겨루기: ⑦과 같은 옆 구도·같은 흐름(공격 → 받기 → 공격 …)인데 받기가 막기 대신 바인딩 → 와인딩(손목 돌림). 치는 쪽은 맞댄 채 버티다 감겨 밀려나고, 감아서 우선권을 가져온 쪽이 이어서 보통 베기(상단·사선)를 한다(번갈아). 간격 1.7초 간격 1.5초 */
  const DW=30.5,DWL=[];
- {DSEG.A.push([DW,'검투 상단 치기',null,0,1]);DSEG.B.push([DW,'검투 상단 막기',null,0,1]);let t=31.5;for(let i=0;i<10;i++){const w=i%2?'B':'A',o=i%2?'A':'B',sg=w==='A'?1:-1;DSEG[w].push([t,'감은 뒤 베기','베기',1,6]);DSEG[o].push([t-.05,'바인딩 후 와인딩','맞댐',1,6]);DHIT.push([t+.13,.42,0,140,18*sg]);DHIT.push([t+.36,.2,0,136,6*sg]);DHIT.push([t+.5,.2,1,130,-4*sg]);DWL.push([t-.3,(i+1)+'합 · 베기'],[t+.08,(i+1)+'합 · 바인딩'],[t+.25,(i+1)+'합 · 와인딩(손목 돌림)']);t+=1.5}DSEG.A.push([t+.2,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+.2,'중기사 하단 전진',null,0,1])}
+ {DSEG.A.push([DW,'검투 상단 치기',null,0,1]);DSEG.B.push([DW,'검투 상단 막기',null,0,1]);let t=31.5;for(let i=0;i<10;i++){const w=i%2?'B':'A',o=i%2?'A':'B',sg=w==='A'?1:-1;DSEG[w].push([t,i%3===2?'사선 베기(감김 받음)':'상단 베기(감김 받음)','베기',1,6]);DSEG[o].push([t-.05,'바인딩 후 와인딩 360°','맞댐',1,7]);DHIT.push([t+.13,.42,0,140,18*sg]);for(const[u,z,x,r]of[[.36,138,10,0],[.47,142,4,1],[.58,134,-2,0],[.7,138,8,1]])DHIT.push([t+u,.16,r,z,x*sg]);DWL.push([t-.4,(i+1)+'합 · 베기'],[t+.08,(i+1)+'합 · 바인딩'],[t+.28,(i+1)+'합 · 와인딩(손목 한 바퀴)'],[t+.8,(i+1)+'합 · 우선권 → 다음 베기']);t+=1.7}DSEG.A.push([t+.2,'중기사 하단 전진',null,0,1]);DSEG.B.push([t+.2,'중기사 하단 전진',null,0,1])}
  const dEase=t=>t*t*(3-2*t),dRnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
  const dLin=(ks,t,j)=>{if(t<=ks[0][0])return ks[0][j];for(let i=1;i<ks.length;i++)if(t<=ks[i][0]){const a=ks[i-1],b=ks[i];return lerp(a[j],b[j],b[0]-a[0]<.02?1:dEase((t-a[0])/(b[0]-a[0])))}return ks[ks.length-1][j]};
  function dTrack(segs){const L=W3ATK.L,keys=[];for(const[t,n,hk,a,b]of segs){const ks=L[n]().slice(a,b);let st=t;if(hk){let acc=0;for(const k of ks){if(k.name===hk)break;acc+=k.hold/1000}st=t-acc}let tt=st;for(const k of ks){keys.push({t:tt,k});tt+=k.hold/1000}}/* 키 유지 시간은 ms */
